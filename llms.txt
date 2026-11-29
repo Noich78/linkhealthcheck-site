@@ -1,0 +1,19 @@
+# Link Healthcheck for Jira
+
+> Link Healthcheck is a Jira Cloud app (Atlassian Forge) by GC Consulting, Munich. It runs a project health check on issue links, epics and dependencies: it finds circular dependencies, blockers that point to finished work, open issues under a closed parent, empty epics, epics ready to close, untraced bugs and orphan work items. It gives each project a 0-100 health score, shows what to fix first, and removes obsolete blocker links or closes finished epics in one click, with a preview of every change. Data stays in Atlassian. Free for teams up to 10 users.
+
+## Product
+- [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/2175195773/link-healthcheck): install, pricing, screenshots, reviews
+- [Home](https://linkhealthcheck.com/): what the app checks and how fixes work
+- [What is a Jira project health check?](https://linkhealthcheck.com/jira-project-health-check.html)
+
+## Guides
+- [Find circular dependencies in Jira](https://linkhealthcheck.com/guide-circular-dependencies-jira.html)
+- [Find issues still blocked by Done issues](https://linkhealthcheck.com/guide-stale-blockers-jira.html)
+- [Find and close empty epics](https://linkhealthcheck.com/guide-empty-epics-jira.html)
+- [Jira cleanup checklist](https://linkhealthcheck.com/jira-cleanup-checklist.html)
+
+## Trust
+- [Security and data](https://linkhealthcheck.com/trust.html)
+- [Why Forge](https://linkhealthcheck.com/why-forge.html)
+- [Support portal](https://geraldcorne0.atlassian.net/servicedesk/customer/portal/1)

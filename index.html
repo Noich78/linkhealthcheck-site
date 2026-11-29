@@ -102,6 +102,101 @@ footer a{color:var(--muted)}
 @media (max-width:860px){.hero,.split,.cols{grid-template-columns:1fr;gap:36px}ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}section{padding-block:56px}.hero{padding-block:44px 32px}}
 @media (max-width:520px){ol.steps{grid-template-columns:1fr}.checks td:first-child{width:auto}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Link Healthcheck for Jira",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Jira Cloud",
+ "url": "https://linkhealthcheck.com/",
+ "downloadUrl": "https://marketplace.atlassian.com/apps/2175195773/link-healthcheck",
+ "description": "Jira project health check and dependency checker: finds circular dependencies, stale blockers, empty epics and orphan issues, gives a 0-100 health score and fixes them in one click.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD",
+  "description": "Free for teams up to 10 users"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "GC Consulting",
+  "url": "https://linkhealthcheck.com/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is free for teams up to 10 users. Larger teams pay per user through the Atlassian Marketplace, with a free trial."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Jira does it work with?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jira Cloud only. It is not available for Jira Data Center or Server."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the score calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The score starts at 100 and goes down with each open finding, weighted by its severity and the size of the project. Each finding shows how many points fixing it adds back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it change my issues?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only when you click a fix. Removing a link leaves both issues unchanged. Closing an epic moves it to Done, and only when all its child issues are already Done."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find circular dependencies in Jira Cloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jira has no built-in search for dependency loops. Link Healthcheck lists every loop in a project with its full chain of issues, each linked to Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find issues that are still blocked by Done issues?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Link Healthcheck in your project: every blocker link that points to a finished issue is listed, and you can remove it in one click. Our guide also shows how to look for them with JQL."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does my Jira data leave Atlassian?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The app runs on Atlassian Forge, stores only its settings, and collects no personal data."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who builds it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "GC Consulting, an Atlassian Marketplace partner based in Munich, Germany."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="in">
@@ -199,6 +294,9 @@ footer a{color:var(--muted)}
       <dt>Which Jira does it work with?</dt><dd>Jira Cloud only. It is not available for Jira Data Center or Server.</dd>
       <dt>How is the score calculated?</dt><dd>The score starts at 100 and goes down with each open finding, weighted by its severity and the size of the project. Each finding shows how many points fixing it adds back.</dd>
       <dt>Will it change my issues?</dt><dd>Only when you click a fix. Removing a link leaves both issues unchanged. Closing an epic moves it to Done, and only when all its child issues are already Done.</dd>
+      <dt>How do I find circular dependencies in Jira Cloud?</dt><dd>Jira has no built-in search for dependency loops. Link Healthcheck lists every loop in a project with its full chain of issues, each linked to Jira.</dd>
+      <dt>How do I find issues that are still blocked by Done issues?</dt><dd>Open Link Healthcheck in your project: every blocker link that points to a finished issue is listed, and you can remove it in one click. Our <a href="guide-stale-blockers-jira.html">guide</a> also shows how to look for them with JQL.</dd>
+      <dt>Does my Jira data leave Atlassian?</dt><dd>No. The app runs on Atlassian Forge, stores only its settings, and collects no personal data.</dd>
       <dt>Who builds it?</dt><dd>GC Consulting, an Atlassian Marketplace partner based in Munich, Germany.</dd>
     </dl>
   </div>
