@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>How to Clean Up Empty and Finished Epics in Jira</title>
-<meta name="description" content="Find empty epics and epics whose work is all Done with JQL, with a real example and how to clean them up.">
+<title>How to Find Empty Epics and Epics Ready to Close in Jira</title>
+<meta name="description" content="Find empty epics and epics ready to close (all child work Done) with JQL, close them, and set up an automation rule so it does not happen again.">
 <link rel="canonical" href="https://linkhealthcheck.com/guide-empty-epics-jira.html">
-<meta property="og:title" content="How to Clean Up Empty and Finished Epics in Jira">
-<meta property="og:description" content="Find empty epics and epics whose work is all Done with JQL, with a real example and how to clean them up.">
+<meta property="og:title" content="How to Find Empty Epics and Epics Ready to Close in Jira">
+<meta property="og:description" content="Find empty epics and epics ready to close (all child work Done) with JQL, close them, and set up an automation rule so it does not happen again.">
 <meta property="og:url" content="https://linkhealthcheck.com/guide-empty-epics-jira.html">
 <meta property="og:image" content="https://linkhealthcheck.com/img/overview.png">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
@@ -123,7 +123,7 @@ pre{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--soft);
   </nav>
   <article>
     <div class="label" style="margin-top:56px">Guide · Jira Cloud · JQL</div>
-    <h1 style="font-size:clamp(32px,4.6vw,46px);line-height:1.1;margin-top:14px">How to clean up empty and finished epics in Jira</h1>
+    <h1 style="font-size:clamp(32px,4.6vw,46px);line-height:1.1;margin-top:14px">How to find empty epics and epics ready to close in Jira</h1>
     <p class="lead">Open epics that hold no work, or whose work is all Done, make a roadmap look bigger and busier than it is. They are easy to miss because nothing breaks: they just stay open.</p>
 
     <h2>Step 1: list your open epics</h2>
@@ -134,13 +134,13 @@ pre{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--soft);
     <pre>parent = KEY-23</pre>
     <p>No result: the epic is empty. Then check whether anything is still open:</p>
     <pre>parent = KEY-23 AND statusCategory != Done</pre>
-    <p>If the first query returns issues and the second returns none, every child is Done and the epic is ready to close.</p>
+    <p>If the first query returns issues and the second returns none, every child is Done and the epic is <b>ready to close</b>.</p>
 
     <h2>A real example</h2>
-    <p>On our 390-issue demo project, step 1 returns 25 open epics. Checking them one by one shows, for example:</p>
+    <p>On our 390-issue demo project, step 1 returns 24 open epics. Checking them one by one shows:</p>
     <ul>
       <li>DEMO-26, DEMO-27 and DEMO-28 have no child issues at all.</li>
-      <li>DEMO-23 has 14 child issues, all of them Done, but the epic is still open.</li>
+      <li>DEMO-23, DEMO-24 and DEMO-25 are ready to close: they have 14, 15 and 15 child issues, all of them Done, but the epics are still open.</li>
     </ul>
 
     <h2>How to clean up</h2>
@@ -149,8 +149,19 @@ pre{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--soft);
       <li><b>Empty epic:</b> ask whether the work is still planned. If yes, add the first issues; if not, close it.</li>
     </ul>
 
+    <h2>Prevent it: close epics automatically</h2>
+<p>Jira Automation can close an epic when its last child issue moves to Done. Atlassian documents this rule:</p>
+<ul>
+  <li><b>Trigger:</b> Issue transitioned, to status Done.</li>
+  <li><b>Branch:</b> Related issues, type Epic (parent).</li>
+  <li><b>Condition:</b> Related issues condition, Stories (or other issues in this Epic), All match specified JQL: <code>status = Done</code>.</li>
+  <li><b>Action:</b> Transition issue to Done.</li>
+</ul>
+<p>Use your own workflow's closed status if it is not called Done. The rule only reacts when a child issue changes status, so epics that are already finished, like the three above, stay open until you close them once.</p>
+<p class="label" style="margin-top:10px">Source: <a href="https://support.atlassian.com/automation/kb/how-to-automatically-close-an-epic-once-all-its-child-issues-are-closed/">Atlassian Support, automatically close an epic once all its child issues are closed</a></p>
+
     <h2>Why this does not scale</h2>
-    <p>Standard JQL cannot count child issues, so it cannot list empty or finished epics in one query. With 25 epics, that is up to 50 searches by hand.</p>
+    <p>Standard JQL cannot count child issues, so it cannot list empty or finished epics in one query. With 24 epics, that is up to 48 searches by hand. The automation rule only helps from now on, and it does not catch empty epics.</p>
 
     <h2>Or let a health check do it</h2>
     <p>Link Healthcheck lists empty epics and epics ready to close in one scan. A finished epic can be closed in one click, only when all its child issues are already Done, and after you have seen the change.</p>

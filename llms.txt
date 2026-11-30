@@ -10,7 +10,7 @@
 ## Guides
 - [Find circular dependencies in Jira](https://linkhealthcheck.com/guide-circular-dependencies-jira.html)
 - [Find issues still blocked by Done issues](https://linkhealthcheck.com/guide-stale-blockers-jira.html)
-- [Find and close empty epics](https://linkhealthcheck.com/guide-empty-epics-jira.html)
+- [Find empty epics and epics ready to close](https://linkhealthcheck.com/guide-empty-epics-jira.html)
 - [Jira cleanup checklist](https://linkhealthcheck.com/jira-cleanup-checklist.html)
 
 ## Trust
